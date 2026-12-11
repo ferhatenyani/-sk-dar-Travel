@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="theme-color" content="#1b303c">
+<meta name="robots" content="noindex">
+<title>Tournée Béjaïa : prospects</title>
+<style>
+:root{
+  color-scheme:dark;
+  --fond:#12222c; --carte:#1b303c; --champ:#142833; --texte:#e6eef0; --gris:#a3b8c1; --trait:#355260;
+  --mimosa:#f2c14e; --vert:#63cc98; --brique:#f29385; --sur:#10202a;
+  --titre:Bahnschrift,"Roboto Condensed","Avenir Next Condensed",sans-serif-condensed,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--fond);color:var(--texte);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--mimosa);outline-offset:2px}
+h1,h2,h3{font-family:var(--titre);font-weight:700;line-height:1.2}
+.wrap{width:100%;padding:0 clamp(20px,3.5vw,56px)}
+
+header{background:var(--carte);padding:calc(20px + env(safe-area-inset-top)) 0 0}
+.tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.tete div{display:flex;flex-wrap:wrap;gap:12px}
+.pastille{background:var(--mimosa);color:var(--sur);border-radius:12px;padding:0 8px;margin-left:10px;min-width:24px}
+h1{font-size:1.75rem}
+
+/* Ligne de tournée : résumé et filtre par statut */
+.ligne{display:grid;grid-template-columns:repeat(6,1fr);margin-top:28px;padding-bottom:28px}
+.arret{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 1px;min-width:0}
+.arret b{font:700 1.6rem/1 var(--titre);font-variant-numeric:tabular-nums}
+.arret i{width:16px;height:16px;border-radius:50%;border:3px solid var(--gris);background:var(--carte);margin:10px 0 8px;position:relative;z-index:1}
+.arret:not(:first-child)::before{content:"";position:absolute;height:3px;background:var(--trait);width:100%;right:50%;top:41px}
+.arret:nth-child(6)::before{background:repeating-linear-gradient(90deg,var(--trait) 0 4px,transparent 4px 8px)}
+.arret span{font:.8rem/1.2 var(--titre);text-align:center;color:var(--gris)}
+.arret[aria-pressed=true] i{background:var(--mimosa);border-color:var(--mimosa);box-shadow:0 0 0 4px #f2c14e44}
+.arret[aria-pressed=true] span,.arret[aria-pressed=true] b{color:var(--mimosa)}
+
+main{margin-top:36px}
+h2{font-size:1.5rem;margin-bottom:20px}
+
+/* Panneau latéral : ne prend aucune place dans la page */
+dialog.panneau{margin:0 0 0 auto;width:min(440px,100%);height:100dvh;max-height:100dvh;border-radius:0;border-width:0 0 0 1px;background:var(--fond);padding:24px 20px}
+.panneau>.btn{float:right}
+.jour h2{margin:8px 0 24px;clear:both}
+.jour p{color:var(--gris)}
+.du{background:var(--carte);border-radius:14px;padding:18px;margin-top:16px;border-left:6px solid var(--mimosa)}
+.du .nom{display:block;text-align:left;font:700 1.15rem var(--titre);width:100%}
+.du p{font-size:.95rem;color:var(--gris);margin-top:4px}
+
+.outils{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.outils input,.outils #tri{grid-column:1/-1}
+@media(min-width:900px){.outils{grid-template-columns:minmax(280px,2fr) repeat(3,1fr)}.outils input,.outils #tri{grid-column:auto}}
+input,select,textarea{width:100%;background:var(--champ);border:1.5px solid var(--trait);border-radius:10px;padding:12px 14px;min-height:50px}
+::placeholder{color:var(--gris)}
+textarea{min-height:110px;resize:vertical}
+.compte{color:var(--gris);font-size:.95rem;margin-bottom:16px}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
+#liste>p{grid-column:1/-1}
+
+.agence{background:var(--carte);border-radius:16px;padding:24px;border-left:6px solid var(--mimosa);display:flex;flex-direction:column;min-width:0}
+.agence>.actions{margin-top:auto;padding-top:24px}
+.agence.p2{border-left-color:#6fb0c6}
+.agence.p3{border-left-color:var(--trait)}
+.agence .ouvrir{display:block;width:100%;text-align:left}
+.agence h3{font-size:1.35rem;margin-bottom:4px}
+.meta{color:var(--gris);font-size:.95rem;display:flex;flex-wrap:wrap;column-gap:18px}
+.trajet{display:flex;align-items:center;margin-top:20px}
+.trajet i{width:10px;height:10px;border-radius:50%;border:2px solid var(--trait);flex:none}
+.trajet u{height:2px;background:var(--trait);width:20px}
+.trajet .fait{border-color:var(--gris);background:var(--gris)}
+.trajet .ici{width:14px;height:14px;background:var(--mimosa);border:0}
+.trajet .ici.gagne{background:var(--vert)}
+.trajet .ici.perdu{background:var(--brique)}
+.trajet em{font:700 1rem var(--titre);font-style:normal;margin-left:12px}
+.note{font-size:.95rem;margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.actions:empty{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:24px;border:1.5px solid var(--trait);color:var(--texte);font-weight:600;text-decoration:none;line-height:1.3}
+.btn.wa{background:var(--vert);border-color:var(--vert);color:var(--sur)}
+.btn.plein{background:var(--mimosa);border-color:var(--mimosa);color:var(--sur)}
+.btn.danger{color:var(--brique);border-color:var(--brique)}
+.actions .btn{flex:1 1 150px}
+
+.ajout{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 6px 20px #0008;min-height:56px;border-radius:28px;padding:12px 24px}
+
+dialog{border:1px solid var(--trait);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;padding:0;color:var(--texte);background:var(--carte)}
+@media(min-width:640px){dialog{border-radius:20px;margin:auto}}
+dialog::backdrop{background:#050d12bf}
+dialog form{padding:24px 20px;display:grid;gap:18px}
+dialog h2{margin:0}
+dialog .actions{margin-top:0}
+label{display:grid;gap:6px;font-size:.95rem;font-weight:600;min-width:0;color:var(--gris)}
+label input,label select,label textarea{font-weight:400;font-size:1rem;color:var(--texte)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.barre{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--carte);padding:14px 0 calc(6px + env(safe-area-inset-bottom))}
+.barre .plein{margin-left:auto}
+.aide{font-size:.95rem;color:var(--gris)}
+hr{border:0;border-top:1.5px solid var(--trait)}
+
+.bandeau{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:#2b4a5a;border:1px solid var(--mimosa);border-radius:16px;padding:18px;z-index:5;box-shadow:0 8px 28px #000a}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:94px;background:var(--texte);color:var(--sur);padding:10px 20px;border-radius:22px;z-index:6;width:max-content;max-width:90vw}
+.alerte{background:var(--brique);color:var(--sur);padding:12px 20px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="alerte" id="alerte" hidden>Ce navigateur n'enregistre pas vos changements. Ouvrez le fichier dans Chrome, ou exportez le CSV avant de fermer.</div>
+<header>
+  <div class="wrap">
+    <div class="tete">
+      <h1>Tournée Béjaïa</h1>
+      <div>
+        <button class="btn" id="btnJour">À relancer<span class="pastille" id="nbDus">0</span></button>
+        <button class="btn" id="btnReglages">Réglages et CSV</button>
+      </div>
+    </div>
+    <nav class="ligne" id="ligne" aria-label="Filtrer par statut"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Agences</h2>
+    <div class="outils">
+      <input type="search" id="recherche" placeholder="Chercher un nom, un quartier, un numéro" aria-label="Rechercher">
+      <select id="fPriorite" aria-label="Priorité">
+        <option value="">Toutes priorités</option><option value="1">Priorité 1</option><option value="2">Priorité 2</option><option value="3">Priorité 3</option>
+      </select>
+      <select id="fStatut" aria-label="Statut"><option value="">Tous les statuts</option></select>
+      <select id="tri" aria-label="Trier par">
+        <option value="priorite">Trier par priorité</option>
+        <option value="nom">Trier par nom</option>
+        <option value="zone">Trier par quartier</option>
+        <option value="statut">Trier par statut</option>
+        <option value="recent">Modifiées récemment</option>
+      </select>
+    </div>
+    <p class="compte" id="compte"></p>
+    <div id="liste"></div>
+  </section>
+</main>
+
+<button class="btn plein ajout" id="btnAjout">Ajouter une agence</button>
+
+<dialog class="panneau" id="panneau" aria-label="À relancer aujourd'hui">
+  <button type="button" class="btn" data-fermer>Fermer</button>
+  <section class="jour" id="jour" aria-live="polite"></section>
+</dialog>
+
+<dialog id="fiche" aria-labelledby="ficheTitre">
+  <form id="formFiche" method="dialog">
+    <h2 id="ficheTitre"></h2>
+    <div class="actions" id="ficheActions"></div>
+    <div id="suivi" style="display:grid;gap:12px">
+    <div class="duo">
+      <label>Statut<select name="statut"></select></label>
+      <label>Priorité<select name="priorite"><option>1</option><option>2</option><option>3</option></select></label>
+    </div>
+    <label>Notes<textarea name="notes"></textarea></label>
+    <div class="duo">
+      <label>1er message<input type="date" name="date1"></label>
+      <label>Relance<input type="date" name="dateRelance"></label>
+    </div>
+    <label>Date de visite<input type="date" name="dateVisite"></label>
+    </div>
+    <hr id="separation">
+    <div id="identite" style="display:grid;gap:12px">
+    <label>Nom de l'agence<input name="agence" required></label>
+    <div class="duo">
+      <label>Quartier<input name="zone"></label>
+      <label>Contact<input name="contact"></label>
+    </div>
+    <label>Téléphone (séparer deux numéros par /)<input name="tel" inputmode="tel"></label>
+    <label>WhatsApp<select name="wa"><option>Oui</option><option>Non confirmé</option><option>Non (fixe)</option></select></label>
+    <label>Email<input name="email" inputmode="email"></label>
+    <label>Site ou Facebook<input name="site" inputmode="url"></label>
+    </div>
+    <div class="barre">
+      <button type="button" class="btn danger" id="btnSupprimer">Supprimer</button>
+      <button type="button" class="btn" data-fermer>Annuler</button>
+      <button class="btn plein">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="reglages" aria-labelledby="regTitre">
+  <form id="formReglages" method="dialog">
+    <h2 id="regTitre">Réglages</h2>
+    <label>Votre nom (signature des messages)<input name="nom" autocomplete="name"></label>
+    <label>Premier message<textarea name="premier" rows="5"></textarea></label>
+    <label>Message de relance<textarea name="relance" rows="4"></textarea></label>
+    <p class="aide">{nom} est remplacé par votre nom, {agence} par le nom de l'agence.</p>
+    <hr>
+    <h3>Sauvegarde et transfert entre téléphone et PC</h3>
+    <p class="aide">Chaque appareil garde ses propres données. Exportez le CSV sur l'un, puis importez-le sur l'autre.</p>
+    <div class="actions">
+      <button type="button" class="btn" id="btnExport">Exporter le CSV</button>
+      <button type="button" class="btn" id="btnFusion">Importer et fusionner</button>
+      <button type="button" class="btn danger" id="btnRemplacer">Importer et tout remplacer</button>
+    </div>
+    <p class="aide">Fusionner ajoute les nouvelles agences et garde la version la plus récente de chacune. Les suppressions ne sont pas transmises : pour cela, utilisez « tout remplacer ».</p>
+    <input type="file" id="fichier" accept=".csv,text/csv" hidden>
+    <div class="barre">
+      <button type="button" class="btn" data-fermer>Annuler</button>
+      <button class="btn plein">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="bandeau" id="bandeau" role="alertdialog" aria-label="Confirmer l'envoi" hidden>
+  <p id="bandeauTexte"></p>
+  <div class="actions">
+    <button class="btn wa" id="btnOui">Oui, envoyé</button>
+    <button class="btn" id="btnNon">Pas envoyé</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="text/csv" id="depart">Priorité;Agence;Zone;Contact;Téléphone / WhatsApp;WhatsApp indiqué;Email;Site / Facebook;Statut;Date 1er message;Relance;Date visite;Notes
+</script>
+
+<script>
+"use strict";
+const STATUTS = ["À contacter","Message envoyé","Relance","Visite","Gagné","Perdu"];
+const COURTS = ["À contacter","Envoyé","Relance","Visite","Gagné","Perdu"];
+const DELAI = 3;
+const CLE = "prospects-bejaia-v1";
+const COLONNES = [
+  ["priorite","Priorité"],["agence","Agence"],["zone","Zone"],["contact","Contact"],["tel","Téléphone / WhatsApp"],
+  ["wa","WhatsApp indiqué"],["email","Email"],["site","Site / Facebook"],["statut","Statut"],["date1","Date 1er message"],
+  ["dateRelance","Relance"],["dateVisite","Date visite"],["notes","Notes"],["modifie","Modifié le"]
+];
+const REGLAGES = {
+  nom:"",
+  premier:"Bonjour, je suis {nom}, développeur web à Béjaïa. Je crée des sites pour les agences de voyages et j'aimerais vous montrer un exemple pour {agence}. Puis-je passer à votre agence cette semaine ?",
+  relance:"Bonjour, c'est {nom}. Je me permets de revenir vers vous au sujet d'un site web pour {agence}. Auriez-vous quelques minutes cette semaine pour que je vous montre un exemple ?"
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plat = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+
+/* Dates, en heure locale, au format AAAA-MM-JJ */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const auj = () => iso(new Date());
+const plus = (s,n) => { const [a,m,j] = s.split("-").map(Number); return iso(new Date(a,m-1,j+n)); };
+const fr = s => s ? s.split("-").reverse().join("/") : "";
+function lireDate(s){
+  s = String(s ?? "").trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  let a,mo,j;
+  if (m) [,a,mo,j] = m;
+  else if ((m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/))) { [,j,mo,a] = m; if (a.length === 2) a = "20" + a; }
+  else return "";
+  return `${a}-${String(mo).padStart(2,"0")}-${String(j).padStart(2,"0")}`;
+}
+
+/* CSV */
+function lireCSV(texte){
+  texte = texte.replace(/^﻿/,"");
+  const tete = texte.split(/\r?\n/,1)[0];
+  const sep = tete.split(";").length >= tete.split(",").length ? ";" : ",";
+  const lignes = []; let l = [], c = "", q = false;
+  for (let i = 0; i < texte.length; i++){
+    const x = texte[i];
+    if (q){
+      if (x === '"'){ if (texte[i+1] === '"'){ c += '"'; i++; } else q = false; }
+      else c += x;
+    } else if (x === '"' && c === "") q = true;
+    else if (x === sep){ l.push(c); c = ""; }
+    else if (x === "\n"){ l.push(c); lignes.push(l); l = []; c = ""; }
+    else if (x !== "\r") c += x;
+  }
+  if (c !== "" || l.length){ l.push(c); lignes.push(l); }
+  return lignes;
+}
+function versProspects(texte){
+  const [tete, ...lignes] = lireCSV(texte);
+  const index = {};
+  COLONNES.forEach(([k,titre]) => index[k] = (tete || []).findIndex(t => plat(t) === plat(titre)));
+  if (index.agence < 0) throw new Error("Colonne « Agence » introuvable.");
+  return lignes.map(l => {
+    const p = {id:uid()};
+    COLONNES.forEach(([k]) => p[k] = index[k] >= 0 ? (l[index[k]] ?? "").trim() : "");
+    p.statut = STATUTS.find(s => plat(s) === plat(p.statut)) || "À contacter";
+    p.priorite = ["1","2","3"].includes(p.priorite) ? p.priorite : "3";
+    p.wa = p.wa || "Non confirmé";
+    ["date1","dateRelance","dateVisite"].forEach(k => p[k] = lireDate(p[k]));
+    p.colonnes = COLONNES.filter(([k]) => index[k] >= 0).map(([k]) => k);
+    return p;
+  }).filter(p => p.agence);
+}
+function versCSV(liste){
+  const cellule = v => /[;"\r\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v;
+  return "﻿" + [COLONNES.map(c => c[1]), ...liste.map(p => COLONNES.map(([k]) => String(p[k] ?? "")))]
+    .map(l => l.map(cellule).join(";")).join("\r\n") + "\r\n";
+}
+
+/* Données */
+let donnees, enregistre = true;
+function charger(){
+  try {
+    const brut = localStorage.getItem(CLE);
+    if (brut) return JSON.parse(brut);
+  } catch(e){ enregistre = false; }
+  const prospects = versProspects($("depart").textContent.trim());
+  prospects.forEach(p => delete p.colonnes);
+  return {prospects, reglages:{...REGLAGES}, attente:null};
+}
+function sauver(){
+  try { localStorage.setItem(CLE, JSON.stringify(donnees)); enregistre = true; }
+  catch(e){ enregistre = false; }
+  $("alerte").hidden = enregistre;
+}
+const trouver = id => donnees.prospects.find(p => p.id === id);
+
+/* Numéros : renvoie chaque numéro au format +213 */
+function numeros(p){
+  return String(p.tel || "").split(/[\/,]| ou /).map(brut => {
+    let n = brut.replace(/\D/g,"");
+    if (!n) return null;
+    if (n.startsWith("00213")) n = n.slice(5);
+    else if (n.startsWith("213")) n = n.slice(3);
+    n = n.replace(/^0/,"");
+    return {affiche:brut.trim(), inter:"+213" + n, mobile:/^[567]\d{8}$/.test(n)};
+  }).filter(Boolean);
+}
+
+/* Relances */
+function aFaire(p){
+  const t = auj();
+  if (p.statut === "Message envoyé" && p.date1 && plus(p.date1,DELAI) <= t)
+    return {type:"relance", depuis:plus(p.date1,DELAI), texte:`Pas de réponse au message du ${fr(p.date1)}. À relancer.`};
+  if (p.statut === "Relance"){
+    const d = p.dateRelance || p.date1;
+    if (d && plus(d,DELAI) <= t)
+      return {type:"visite", depuis:plus(d,DELAI), texte:`Relance du ${fr(d)} sans réponse. Passer sur place.`};
+  }
+  if (p.statut === "Visite" && p.dateVisite === t)
+    return {type:"visite", depuis:t, texte:"Visite prévue aujourd'hui."};
+  return null;
+}
+const typeMessage = p => p.statut === "À contacter" ? "premier" : "relance";
+
+function boutons(p){
+  const nums = numeros(p), plusieurs = nums.length > 1;
+  const fin = n => plusieurs ? " …" + n.affiche.slice(-5) : "";
+  let h = nums.map(n => `<a class="btn" href="tel:${n.inter}">Appeler${esc(fin(n))}</a>`).join("");
+  if (!/^non \(/i.test(p.wa) && !["Gagné","Perdu"].includes(p.statut)){
+    const libelle = typeMessage(p) === "premier" ? "WhatsApp" : "Relancer";
+    h += nums.filter(n => n.mobile).map(n =>
+      `<button type="button" class="btn wa" data-wa="${n.inter}" data-id="${esc(p.id)}">${libelle}${esc(fin(n))}${plat(p.wa) === "non confirme" ? " (à vérifier)" : ""}</button>`).join("");
+  }
+  return h;
+}
+
+function trajet(p){
+  const i = STATUTS.indexOf(p.statut), fin = i >= 4;
+  const position = fin ? 4 : i;
+  let h = "";
+  for (let k = 0; k < 5; k++){
+    if (k) h += "<u></u>";
+    const c = k === position ? "ici" + (i === 4 ? " gagne" : i === 5 ? " perdu" : "") : k < position && i !== 5 ? "fait" : "";
+    h += `<i class="${c}"></i>`;
+  }
+  return `<div class="trajet">${h}<em>${esc(p.statut)}</em></div>`;
+}
+
+function afficher(){
+  const tous = donnees.prospects;
+  const filtre = $("fStatut").value;
+  $("ligne").innerHTML = STATUTS.map((s,i) =>
+    `<button class="arret" data-statut="${s}" aria-pressed="${filtre === s}" aria-label="${s} : ${tous.filter(p => p.statut === s).length}">
+      <b>${tous.filter(p => p.statut === s).length}</b><i></i><span>${COURTS[i]}</span></button>`).join("");
+
+  const dus = tous.map(p => ({p, f:aFaire(p)})).filter(x => x.f)
+    .sort((a,b) => a.f.depuis.localeCompare(b.f.depuis) || a.p.priorite - b.p.priorite);
+  $("nbDus").textContent = dus.length;
+  $("jour").innerHTML = `<h2>À relancer aujourd'hui${dus.length ? ` (${dus.length})` : ""}</h2>` + (dus.length
+    ? dus.map(({p,f}) => `<article class="du"><button class="nom" data-ouvrir="${esc(p.id)}">${esc(p.agence)}</button><p>${esc(f.texte)}</p><div class="actions">${boutons(p)}</div></article>`).join("")
+    : `<p>Rien à relancer. Une agence apparaît ici ${DELAI} jours après un message sans réponse.</p>`);
+
+  const q = plat($("recherche").value), chiffres = q.replace(/\s/g,"");
+  const prio = $("fPriorite").value, tri = $("tri").value;
+  const nom = (a,b) => a.agence.localeCompare(b.agence,"fr");
+  const liste = tous.filter(p =>
+    (!prio || p.priorite === prio) && (!filtre || p.statut === filtre) &&
+    (!q || plat([p.agence,p.zone,p.contact,p.email,p.site,p.notes,p.tel].join(" ")).includes(q) ||
+      (/^\+?\d+$/.test(chiffres) && numeros(p).some(n => n.inter.includes(chiffres.replace(/^0/,"")) )))
+  ).sort((a,b) => ({
+    priorite:() => a.priorite - b.priorite,
+    nom:() => 0,
+    zone:() => a.zone.localeCompare(b.zone,"fr"),
+    statut:() => STATUTS.indexOf(a.statut) - STATUTS.indexOf(b.statut),
+    recent:() => (b.modifie || "").localeCompare(a.modifie || "")
+  })[tri]() || (tri === "priorite" ? 0 : nom(a,b)));
+
+  $("compte").textContent = `${liste.length} sur ${tous.length} agences`;
+  $("liste").innerHTML = liste.map(p => `
+    <article class="agence p${p.priorite}">
+      <button class="ouvrir" data-ouvrir="${esc(p.id)}">
+        <h3>${esc(p.agence)}</h3>
+        <span class="meta"><span>Priorité ${p.priorite}</span>${p.zone ? `<span>${esc(p.zone)}</span>` : ""}${p.contact ? `<span>${esc(p.contact)}</span>` : ""}${p.dateVisite ? `<span>Visite le ${fr(p.dateVisite)}</span>` : ""}</span>
+        ${trajet(p)}
+        ${p.notes ? `<p class="note">${esc(p.notes)}</p>` : ""}
+      </button>
+      <div class="actions">${boutons(p)}<button class="btn" data-ouvrir="${esc(p.id)}">Notes et détails</button></div>
+    </article>`).join("") || (tous.length ? `<p class="aide">Aucune agence ne correspond. Modifiez la recherche ou les filtres.</p>` : `<p class="aide">Aucune agence pour le moment. Ouvrez « Réglages et CSV » puis « Importer et fusionner », ou touchez « Ajouter une agence ».</p>`);
+
+  const a = donnees.attente, p = a && trouver(a.id);
+  $("bandeau").hidden = !p;
+  if (p) $("bandeauTexte").textContent = `Avez-vous envoyé ${a.type === "premier" ? "le message" : "la relance"} à ${p.agence} ?`;
+}
+
+let toastTimer;
+function toast(t){
+  $("toast").textContent = t; $("toast").hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").hidden = true, 3500);
+}
+
+/* Fiche agence */
+let courant = null;
+const f = $("formFiche").elements;
+function ouvrirFiche(id){
+  courant = id;
+  const p = id ? trouver(id) : {priorite:"2", statut:"À contacter", wa:"Oui"};
+  $("ficheTitre").textContent = id ? p.agence : "Nouvelle agence";
+  COLONNES.forEach(([k]) => { if (f[k]) f[k].value = p[k] || ""; });
+  let liens = id ? boutons(p) : "";
+  if (id && p.email) liens += `<a class="btn" href="mailto:${esc(p.email)}">Email</a>`;
+  if (id && p.site) liens += `<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(/^https?:\/\//i.test(p.site) ? p.site : "https://" + p.site)}">Voir le site</a>`;
+  $("ficheActions").innerHTML = liens;
+  $("btnSupprimer").hidden = !id;
+  /* Nouvelle agence : nom et téléphone d'abord. Agence existante : suivi d'abord. */
+  const [haut, bas] = id ? [$("suivi"), $("identite")] : [$("identite"), $("suivi")];
+  $("separation").before(haut);
+  $("separation").after(bas);
+  $("fiche").showModal();
+  $("fiche").scrollTop = 0;
+}
+/* Changer le statut remplit la date correspondante */
+f.statut.addEventListener("change", () => {
+  if (f.statut.value === "Message envoyé" && !f.date1.value) f.date1.value = auj();
+  if (f.statut.value === "Relance" && !f.dateRelance.value) f.dateRelance.value = auj();
+});
+$("formFiche").addEventListener("submit", e => {
+  const v = {};
+  COLONNES.forEach(([k]) => { if (f[k]) v[k] = f[k].value.trim(); });
+  if (!v.agence){ e.preventDefault(); toast("Indiquez le nom de l'agence."); return; }
+  if (!courant){
+    const nums = numeros(v).map(n => n.inter);
+    const double = donnees.prospects.find(p => plat(p.agence) === plat(v.agence) || numeros(p).some(n => nums.includes(n.inter)));
+    if (double && !confirm(`${double.agence} a déjà ce nom ou ce numéro. Ajouter quand même ?`)){ e.preventDefault(); return; }
+  }
+  v.modifie = new Date().toISOString();
+  if (courant) Object.assign(trouver(courant), v);
+  else donnees.prospects.push({id:uid(), ...v});
+  sauver(); afficher(); toast("Enregistré");
+});
+$("btnSupprimer").addEventListener("click", () => {
+  const p = trouver(courant);
+  if (!confirm(`Supprimer ${p.agence} ? Cette action est définitive.`)) return;
+  donnees.prospects = donnees.prospects.filter(x => x.id !== courant);
+  if (donnees.attente?.id === courant) donnees.attente = null;
+  sauver(); $("fiche").close(); afficher(); toast("Supprimée");
+});
+
+/* Réglages */
+const r = $("formReglages").elements;
+function ouvrirReglages(){
+  Object.keys(REGLAGES).forEach(k => r[k].value = donnees.reglages[k]);
+  $("reglages").showModal();
+}
+$("formReglages").addEventListener("submit", () => {
+  Object.keys(REGLAGES).forEach(k => donnees.reglages[k] = r[k].value.trim() || REGLAGES[k]);
+  sauver(); toast("Réglages enregistrés");
+});
+
+/* WhatsApp : ouvre le message, puis demande confirmation avant de changer le statut */
+function whatsapp(id, numero){
+  const p = trouver(id);
+  if (!donnees.reglages.nom){
+    const nom = prompt("Votre nom, pour signer les messages :")?.trim();
+    if (!nom) return;
+    donnees.reglages.nom = nom; sauver();
+  }
+  const type = typeMessage(p);
+  const texte = donnees.reglages[type].replaceAll("{nom}", donnees.reglages.nom).replaceAll("{agence}", p.agence);
+  donnees.attente = {id, type};
+  sauver();
+  if ($("fiche").open) $("fiche").close();
+  afficher();
+  window.open(`https://wa.me/${numero.slice(1)}?text=${encodeURIComponent(texte)}`, "_blank", "noopener");
+}
+$("btnOui").addEventListener("click", () => {
+  const {id,type} = donnees.attente, p = trouver(id);
+  if (type === "premier"){ p.statut = "Message envoyé"; p.date1 = auj(); }
+  else {
+    /* Une visite déjà prévue reste au statut Visite */
+    if (p.statut !== "Visite") p.statut = "Relance";
+    p.dateRelance = auj();
+  }
+  p.modifie = new Date().toISOString();
+  donnees.attente = null; sauver(); afficher();
+  toast(`${p.agence} : ${p.statut.toLowerCase()}`);
+});
+$("btnNon").addEventListener("click", () => { donnees.attente = null; sauver(); afficher(); });
+
+/* Import et export */
+$("btnExport").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([versCSV(donnees.prospects)], {type:"text/csv;charset=utf-8"}));
+  a.download = `prospects-bejaia-${auj()}.csv`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast("CSV exporté dans vos téléchargements");
+});
+let modeImport;
+$("btnFusion").addEventListener("click", () => { modeImport = "fusion"; $("fichier").click(); });
+$("btnRemplacer").addEventListener("click", () => { modeImport = "remplacer"; $("fichier").click(); });
+function importer(texte, mode){
+  const recus = versProspects(texte);
+  if (!recus.length) throw new Error("Aucune agence dans ce fichier.");
+  let ajoutes = 0, maj = 0;
+  if (mode === "remplacer"){
+    if (!confirm(`Remplacer vos ${donnees.prospects.length} agences par les ${recus.length} du fichier ?`)) return;
+    recus.forEach(p => delete p.colonnes);
+    donnees.prospects = recus; donnees.attente = null;
+  } else {
+    recus.forEach(n => {
+      const colonnes = n.colonnes; delete n.colonnes;
+      const ancien = donnees.prospects.find(p => plat(p.agence) === plat(n.agence));
+      if (!ancien){ donnees.prospects.push(n); ajoutes++; }
+      else if ((n.modifie || "") > (ancien.modifie || "")){
+        colonnes.forEach(k => ancien[k] = n[k]); maj++;
+      }
+    });
+  }
+  sauver(); afficher(); $("reglages").close();
+  toast(mode === "remplacer" ? `${recus.length} agences importées` : `${ajoutes} ajoutée(s), ${maj} mise(s) à jour`);
+}
+$("fichier").addEventListener("change", async e => {
+  const fichier = e.target.files[0];
+  e.target.value = "";
+  if (!fichier) return;
+  try {
+    const octets = await fichier.arrayBuffer();
+    let texte;
+    /* Excel enregistre parfois en Windows-1252 au lieu d'UTF-8 */
+    try { texte = new TextDecoder("utf-8",{fatal:true}).decode(octets); }
+    catch { texte = new TextDecoder("windows-1252").decode(octets); }
+    importer(texte, modeImport);
+  } catch(err){
+    alert("Import impossible. " + err.message);
+  }
+});
+
+/* Événements généraux */
+STATUTS.forEach(s => { $("fStatut").add(new Option(s,s)); f.statut.add(new Option(s,s)); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-wa],[data-ouvrir],[data-statut],[data-fermer]");
+  if (!b) return;
+  if ((b.dataset.wa || b.dataset.ouvrir) && $("panneau").open) $("panneau").close();
+  if (b.dataset.wa) whatsapp(b.dataset.id, b.dataset.wa);
+  else if (b.dataset.ouvrir) ouvrirFiche(b.dataset.ouvrir);
+  else if (b.dataset.statut){
+    $("fStatut").value = $("fStatut").value === b.dataset.statut ? "" : b.dataset.statut;
+    afficher();
+  } else b.closest("dialog").close();
+});
+["recherche","fPriorite","fStatut","tri"].forEach(id => $(id).addEventListener("input", afficher));
+$("btnAjout").addEventListener("click", () => ouvrirFiche(null));
+$("btnReglages").addEventListener("click", ouvrirReglages);
+$("btnJour").addEventListener("click", () => $("panneau").showModal());
+/* La liste du jour se met à jour quand on revient sur la page */
+document.addEventListener("visibilitychange", () => { if (!document.hidden) afficher(); });
+
+donnees = charger();
+sauver();
+afficher();
+</script>
+</body>
+</html>

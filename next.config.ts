@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [{ source: "/marketing", destination: "/marketing.html" }];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.utfs.io" },
